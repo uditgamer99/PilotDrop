@@ -1,10 +1,10 @@
-PilotDrop 🚀
+# PilotDrop 🚀
 
 Research. Launch. Scale.
 
 PilotDrop is an AI-powered dropshipping research and product-launch toolkit designed to help entrepreneurs research products, discover suppliers, calculate profitability, and generate marketing content from one dashboard.
 
-✨ Features
+## ✨ Features
 
 Product Research
 
@@ -43,7 +43,7 @@ Export Tools
 - Download generated content as TXT.
 - Export Shopify-compatible product CSV files.
 
-🛠️ Technology Stack
+## 🛠️ Technology Stack
 
 Technology| Purpose
 HTML| Application structure
@@ -55,7 +55,7 @@ Groq API| AI functionality
 Supabase| Database services
 NOWPayments| Payment processing
 
-📁 Project Structure
+## 📁 Project Structure
 
 PilotDrop/
 ├── api/
@@ -72,7 +72,7 @@ PilotDrop/
 ├── sitemap.xml
 └── README.md
 
-⚙️ Environment Variables
+## ⚙️ Environment Variables
 
 The backend requires the following server-side environment variables:
 
@@ -87,7 +87,7 @@ Variable| Purpose
 
 Security notice: Never expose server-side environment variables or API secrets in frontend JavaScript or public repositories.
 
-🗄️ Database
+## 🗄️ Database
 
 PilotDrop uses Supabase to store redeemable access codes.
 
@@ -103,7 +103,7 @@ Column| Purpose
 
 Refer to the backend implementation for the exact database schema and data types.
 
-🔌 API Endpoints
+## 🔌 API Endpoints
 
 Endpoint| Method| Purpose
 "/api/groq-proxy"| POST| AI requests through Groq
@@ -113,7 +113,7 @@ Endpoint| Method| Purpose
 "/api/redeem-code"| POST| Redeem access codes
 "/api/generate-code"| POST| Generate access codes (admin)
 
-🚀 Deployment
+## 🚀 Deployment
 
 PilotDrop is structured for deployment on Vercel.
 
@@ -126,7 +126,7 @@ PilotDrop is structured for deployment on Vercel.
 
 Important: The payment integration currently references the original PilotDrop Vercel domain. Update the callback and redirect URLs in "api/create-payment.js" if deploying under another domain.
 
-⚠️ Important Notes
+## ⚠️ Important Notes
 
 - AI-generated research and supplier recommendations are suggestions, not independently verified market data.
 - Supplier information should be checked directly with suppliers.
@@ -134,7 +134,7 @@ Important: The payment integration currently references the original PilotDrop V
 - The project has not undergone a complete security audit.
 - Do not use real payment credentials in development or testing without first validating the payment and redemption flows.
 
-📌 Project Status
+## 📌 Project Status
 
 PilotDrop is an independently developed SaaS MVP.
 
@@ -142,12 +142,12 @@ The project includes its frontend, serverless API routes, AI integration, databa
 
 Further improvements are planned for security, reliability, and automated testing.
 
-📄 License
+## 📄 License
 
 No open-source licence has been specified yet. All rights remain with the respective copyright holders unless otherwise agreed in writing.
 
 ---
 
-PilotDrop
+## PilotDrop
 
 Research. Launch. Scale.
