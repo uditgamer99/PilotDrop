@@ -79,14 +79,15 @@ PilotDrop/
 
 The backend requires the following server-side environment variables:
 
-Variable| Purpose
-"GROQ_API_KEY"| Groq AI API access
-"SUPABASE_URL"| Supabase project URL
-"SUPABASE_SERVICE_ROLE_KEY"| Server-side Supabase access
-"UNLOCK_SECRET"| Signs and verifies access tokens
-"NOWPAYMENTS_API_KEY"| Creates payment invoices
-"NOWPAYMENTS_IPN_SECRET"| Verifies payment webhook signatures
-"ADMIN_SECRET"| Protects the manual code-generation endpoint
+| Variable | Purpose |
+|---|---|
+| GROQ_API_KEY | Groq AI API access |
+| SUPABASE_URL | Supabase project URL |
+| SUPABASE_SERVICE_ROLE_KEY | Server-side Supabase access |
+| UNLOCK_SECRET | Signs and verifies access tokens |
+| NOWPAYMENTS_API_KEY | Creates payment invoices |
+| NOWPAYMENTS_IPN_SECRET | Verifies payment webhook signatures |
+| ADMIN_SECRET | Protects the manual code-generation endpoint |
 
 Security notice: Never expose server-side environment variables or API secrets in frontend JavaScript or public repositories.
 
