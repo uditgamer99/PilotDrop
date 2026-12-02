@@ -6,25 +6,25 @@ PilotDrop is an AI-powered dropshipping research and product-launch toolkit desi
 
 ## ✨ Features
 
-Product Research
+### Product Research
 
 - AI-assisted product research.
 - Demand, competition, and viral-potential analysis.
 - Product insights and trend exploration.
 
-Supplier Finder
+### Supplier Finder
 
 - Indian and international supplier discovery.
 - Supplier research assistance.
 - Direct links to supplier marketplaces.
 
-Profit Calculator
+### Profit Calculator
 
 - Calculate net profit per sale.
 - Calculate profit margins.
 - Estimate monthly profit.
 
-AI Marketing Tools
+### AI Marketing Tools
 
 - AI ad copy generation.
 - Marketing angle generation.
@@ -33,12 +33,12 @@ AI Marketing Tools
 - SEO-friendly product descriptions.
 - UGC video script generation.
 
-AI Image Analyzer
+### AI Image Analyzer
 
 - Upload product images.
 - AI-assisted product identification and analysis.
 
-Export Tools
+### Export Tools
 
 - Download generated content as TXT.
 - Export Shopify-compatible product CSV files.
@@ -148,6 +148,6 @@ No open-source licence has been specified yet. All rights remain with the respec
 
 ---
 
-## PilotDrop
+PilotDrop
 
 Research. Launch. Scale.
