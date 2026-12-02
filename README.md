@@ -58,6 +58,7 @@ PilotDrop is an AI-powered dropshipping research and product-launch toolkit desi
 
 ## 📁 Project Structure
 
+```text
 PilotDrop/
 ├── api/
 │   ├── _supabase.js
@@ -72,6 +73,7 @@ PilotDrop/
 ├── package.json
 ├── sitemap.xml
 └── README.md
+```
 
 ## ⚙️ Environment Variables
 
