@@ -1,16 +1,13 @@
 import crypto from 'crypto';
 
 const PLAN_CONFIG = {
-  weekly:  { days: 7,   usd: 1.20 },
-  monthly: { days: 30,  usd: 3.13 },
+  weekly:  { days: 7, usd: 1.20 },
+  monthly: { days: 30, usd: 3.13 },
   yearly:  { days: 365, usd: 24.08 }
 };
 
-// Sort object keys recursively for NOWPayments signature verification.
 function sortObject(obj) {
-  if (Array.isArray(obj)) {
-    return obj.map(sortObject);
-  }
+  if (Array.isArray(obj)) return obj.map(sortObject);
 
   if (obj !== null && typeof obj === 'object') {
     return Object.keys(obj).sort().reduce((result, key) => {
@@ -22,7 +19,6 @@ function sortObject(obj) {
   return obj;
 }
 
-// Generate a stronger, unpredictable access code.
 function randomCode() {
   return crypto.randomBytes(16).toString('hex').toUpperCase();
 }
@@ -31,22 +27,42 @@ function verifySignature(body, signature, secret) {
   if (
     typeof signature !== 'string' ||
     !/^[a-f0-9]{128}$/i.test(signature)
-  ) {
-    return false;
-  }
+  ) return false;
 
   const expected = crypto
     .createHmac('sha512', secret)
     .update(JSON.stringify(sortObject(body)))
     .digest();
 
-  const received = Buffer.from(signature, 'hex');
-
-  return crypto.timingSafeEqual(received, expected);
+  return crypto.timingSafeEqual(
+    Buffer.from(signature, 'hex'),
+    expected
+  );
 }
 
-// Insert only if this payment reference has not already been processed.
-// Requires a UNIQUE constraint/index on payment_ref in Supabase.
+async function getVerifiedPayment(paymentId) {
+  const apiKey = process.env.NOWPAYMENTS_API_KEY;
+
+  if (!apiKey) {
+    throw new Error('NOWPayments API key is missing');
+  }
+
+  const response = await fetch(
+    `https://api.nowpayments.io/v1/payment/${encodeURIComponent(paymentId)}`,
+    {
+      headers: {
+        'x-api-key': apiKey
+      }
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error('Could not verify payment with NOWPayments');
+  }
+
+  return response.json();
+}
+
 async function insertPaymentCode({ code, plan, days, paymentRef }) {
   const baseUrl = process.env.SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -75,105 +91,84 @@ async function insertPaymentCode({ code, plan, days, paymentRef }) {
   });
 
   if (!response.ok) {
-    const errorText = await response.text();
-    console.error('Supabase insert failed:', errorText);
+    console.error('Supabase insert failed:', await response.text());
     throw new Error('Could not save payment code');
   }
 
   const rows = await response.json();
-
-  // Empty result means this payment reference already existed.
   return rows.length > 0;
 }
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
-    return res.status(405).json({
-      error: 'Method Not Allowed'
-    });
+    return res.status(405).json({ error: 'Method Not Allowed' });
   }
 
   try {
     const secret = process.env.NOWPAYMENTS_IPN_SECRET;
 
     if (!secret) {
-      console.error('NOWPayments IPN secret is missing');
-      return res.status(500).json({
-        error: 'Webhook configuration error'
-      });
+      throw new Error('NOWPayments IPN secret is missing');
     }
 
     const body = req.body;
 
-    if (
-      !body ||
-      typeof body !== 'object' ||
-      Array.isArray(body)
-    ) {
-      return res.status(400).json({
-        error: 'Invalid webhook body'
-      });
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return res.status(400).json({ error: 'Invalid webhook body' });
     }
 
     const signature = req.headers['x-nowpayments-sig'];
 
     if (!verifySignature(body, signature, secret)) {
-      console.warn('NOWPayments webhook: invalid signature');
-
-      return res.status(401).json({
-        error: 'Invalid signature'
-      });
+      return res.status(401).json({ error: 'Invalid signature' });
     }
 
-    const {
-      payment_status,
-      order_id,
-      price_amount,
-      price_currency,
-      pay_currency
-    } = body;
+    const { payment_status, order_id, payment_id } = body;
 
-    // Ignore payment updates that do not represent completed payments.
+    // Only fully completed payments receive access codes.
+    if (payment_status !== 'finished') {
+      return res.status(200).json({ received: true });
+    }
+
     if (
-      payment_status !== 'finished' &&
-      payment_status !== 'confirmed'
+      typeof order_id !== 'string' ||
+      order_id.length > 200 ||
+      !Number.isFinite(Number(payment_id))
     ) {
-      return res.status(200).json({
-        received: true
-      });
+      return res.status(400).json({ error: 'Invalid payment reference' });
     }
 
-    if (typeof order_id !== 'string' || order_id.length > 200) {
-      return res.status(400).json({
-        error: 'Invalid order reference'
-      });
+    // Independently verify the payment with NOWPayments.
+    const payment = await getVerifiedPayment(payment_id);
+
+    if (
+      String(payment.payment_id) !== String(payment_id) ||
+      payment.order_id !== order_id
+    ) {
+      return res.status(400).json({ error: 'Payment reference mismatch' });
+    }
+
+    // Retry later if the API has not yet updated its payment status.
+    if (payment.payment_status !== 'finished') {
+      throw new Error('Payment is not yet marked finished by NOWPayments');
     }
 
     const plan = order_id.split('-')[0];
     const config = PLAN_CONFIG[plan];
 
     if (!config) {
-      console.warn('NOWPayments webhook: unknown plan');
-      return res.status(400).json({
-        error: 'Invalid payment plan'
-      });
+      return res.status(400).json({ error: 'Invalid payment plan' });
     }
 
-    // Validate the invoice amount and currencies.
-    const receivedAmount = Number(price_amount);
+    const amount = Number(payment.price_amount);
 
     if (
-      !Number.isFinite(receivedAmount) ||
-      Math.round(receivedAmount * 100) !==
-        Math.round(config.usd * 100) ||
-      String(price_currency).toLowerCase() !== 'usd' ||
-      String(pay_currency).toLowerCase() !== 'usdttrc20'
+      !Number.isFinite(amount) ||
+      Math.round(amount * 100) !== Math.round(config.usd * 100) ||
+      String(payment.price_currency).toLowerCase() !== 'usd' ||
+      String(payment.pay_currency).toLowerCase() !== 'usdttrc20'
     ) {
-      console.warn('NOWPayments webhook: payment details mismatch');
-
-      return res.status(400).json({
-        error: 'Payment details do not match'
-      });
+      return res.status(400).json({ error: 'Payment details mismatch' });
     }
 
     const inserted = await insertPaymentCode({
@@ -184,14 +179,12 @@ export default async function handler(req, res) {
     });
 
     if (!inserted) {
-      console.log('NOWPayments: payment already processed');
+      console.log('Payment already processed');
     } else {
-      console.log('NOWPayments: payment code created');
+      console.log('Payment code created');
     }
 
-    return res.status(200).json({
-      received: true
-    });
+    return res.status(200).json({ received: true });
 
   } catch (error) {
     console.error('NOWPayments webhook error:', error);
