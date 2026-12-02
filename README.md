@@ -110,13 +110,14 @@ Refer to the backend implementation for the exact database schema and data types
 
 ## 🔌 API Endpoints
 
-Endpoint| Method| Purpose
-"/api/groq-proxy"| POST| AI requests through Groq
-"/api/create-payment"| POST| Create payment invoices
-"/api/check-payment"| GET| Check generated payment codes
-"/api/nowpayments-webhook"| POST| Process payment notifications
-"/api/redeem-code"| POST| Redeem access codes
-"/api/generate-code"| POST| Generate access codes (admin)
+| Endpoint | Method | Purpose |
+|---|---|---|
+| /api/groq-proxy | POST | AI requests through Groq |
+| /api/create-payment | POST | Create payment invoices |
+| /api/check-payment | GET | Check generated payment codes |
+| /api/nowpayments-webhook | POST | Process payment notifications |
+| /api/redeem-code | POST | Redeem access codes |
+| /api/generate-code | POST | Generate access codes (admin) |
 
 ## 🚀 Deployment
 
