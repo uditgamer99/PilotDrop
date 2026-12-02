@@ -45,15 +45,16 @@ PilotDrop is an AI-powered dropshipping research and product-launch toolkit desi
 
 🛠️ Technology Stack
 
-Technology| Purpose
-HTML| Application structure
-CSS| Styling and layout
-JavaScript| Frontend functionality
-Node.js| Backend runtime
-Vercel| Serverless API hosting
-Groq API| AI functionality
-Supabase| Database services
-NOWPayments| Payment processing
+| Technology | Purpose |
+|---|---|
+| HTML | Application structure |
+| CSS | Styling and layout |
+| JavaScript | Frontend functionality |
+| Node.js | Backend runtime |
+| Vercel | Serverless API hosting |
+| Groq API | AI functionality |
+| Supabase | Database services |
+| NOWPayments | Payment processing |
 
 📁 Project Structure
 
@@ -78,14 +79,15 @@ PilotDrop/
 
 The backend requires the following server-side environment variables:
 
-Variable| Purpose
-"GROQ_API_KEY"| Groq AI API access
-"SUPABASE_URL"| Supabase project URL
-"SUPABASE_SERVICE_ROLE_KEY"| Server-side Supabase access
-"UNLOCK_SECRET"| Signs and verifies access tokens
-"NOWPAYMENTS_API_KEY"| Creates payment invoices
-"NOWPAYMENTS_IPN_SECRET"| Verifies payment webhook signatures
-"ADMIN_SECRET"| Protects the manual code-generation endpoint
+| Variable | Purpose |
+|---|---|
+| `GROQ_API_KEY` | Groq AI API access |
+| `SUPABASE_URL` | Supabase project URL |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-side Supabase access |
+| `UNLOCK_SECRET` | Signs and verifies access tokens |
+| `NOWPAYMENTS_API_KEY` | Creates payment invoices |
+| `NOWPAYMENTS_IPN_SECRET` | Verifies payment webhook signatures |
+| `ADMIN_SECRET` | Protects the manual code-generation endpoint |
 
 Security notice: Never expose server-side environment variables or API secrets in frontend JavaScript or public repositories.
 
@@ -95,25 +97,27 @@ PilotDrop uses Supabase to store redeemable access codes.
 
 The "codes" table is expected to contain the following fields:
 
-Column| Purpose
-"code"| Redeemable access code
-"plan"| Associated plan
-"days"| Access duration
-"payment_ref"| Payment reference
-"redeemed_at"| Redemption timestamp
-"redeemed_expires_at"| Access expiration timestamp
+| Column | Purpose |
+|---|---|
+| `code` | Redeemable access code |
+| `plan` | Associated plan |
+| `days` | Access duration |
+| `payment_ref` | Payment reference |
+| `redeemed_at` | Redemption timestamp |
+| `redeemed_expires_at` | Access expiration timestamp |
 
 Refer to the backend implementation for the exact database schema and data types.
 
 🔌 API Endpoints
 
-Endpoint| Method| Purpose
-"/api/groq-proxy"| POST| AI requests through Groq
-"/api/create-payment"| POST| Create payment invoices
-"/api/check-payment"| GET| Check generated payment codes
-"/api/nowpayments-webhook"| POST| Process payment notifications
-"/api/redeem-code"| POST| Redeem access codes
-"/api/generate-code"| POST| Generate access codes (admin)
+| Endpoint | Method | Purpose |
+|---|---|---|
+| `/api/groq-proxy` | POST | AI requests through Groq |
+| `/api/create-payment` | POST | Create payment invoices |
+| `/api/check-payment` | GET | Check generated payment codes |
+| `/api/nowpayments-webhook` | POST | Process payment notifications |
+| `/api/redeem-code` | POST | Redeem access codes |
+| `/api/generate-code` | POST | Generate access codes (admin) |
 
 🚀 Deployment
 
