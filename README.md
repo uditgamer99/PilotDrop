@@ -45,15 +45,16 @@ PilotDrop is an AI-powered dropshipping research and product-launch toolkit desi
 
 ## 🛠️ Technology Stack
 
-Technology| Purpose
-HTML| Application structure
-CSS| Styling and layout
-JavaScript| Frontend functionality
-Node.js| Backend runtime
-Vercel| Serverless API hosting
-Groq API| AI functionality
-Supabase| Database services
-NOWPayments| Payment processing
+| Technology | Purpose |
+|---|---|
+| HTML | Application structure |
+| CSS | Styling and layout |
+| JavaScript | Frontend functionality |
+| Node.js | Backend runtime |
+| Vercel | Serverless API hosting |
+| Groq API | AI functionality |
+| Supabase | Database services |
+| NOWPayments | Payment processing |
 
 ## 📁 Project Structure
 
