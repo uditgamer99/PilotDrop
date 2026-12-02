@@ -10,6 +10,11 @@ export default async function handler(req, res) {
   }
 
   try {
+    if (!process.env.NOWPAYMENTS_API_KEY) {
+  return res.status(500).json({
+    error: 'Payment configuration missing'
+  });
+    }
     const { plan } = req.body;
     const cfg = PLAN_CONFIG[plan];
     if (!cfg) return res.status(400).json({ error: 'Invalid plan' });
