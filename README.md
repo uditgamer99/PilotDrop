@@ -97,13 +97,14 @@ PilotDrop uses Supabase to store redeemable access codes.
 
 The "codes" table is expected to contain the following fields:
 
-Column| Purpose
-"code"| Redeemable access code
-"plan"| Associated plan
-"days"| Access duration
-"payment_ref"| Payment reference
-"redeemed_at"| Redemption timestamp
-"redeemed_expires_at"| Access expiration timestamp
+| Column | Purpose |
+|---|---|
+| code | Redeemable access code |
+| plan | Associated plan |
+| days | Access duration |
+| payment_ref | Payment reference |
+| redeemed_at | Redemption timestamp |
+| redeemed_expires_at | Access expiration timestamp |
 
 Refer to the backend implementation for the exact database schema and data types.
 
