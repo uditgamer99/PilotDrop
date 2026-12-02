@@ -6,25 +6,25 @@ PilotDrop is an AI-powered dropshipping research and product-launch toolkit desi
 
 ✨ Features
 
-Product Research
+1. Product Research
 
 - AI-assisted product research.
 - Demand, competition, and viral-potential analysis.
 - Product insights and trend exploration.
 
-Supplier Finder
+2. Supplier Finder
 
 - Indian and international supplier discovery.
 - Supplier research assistance.
 - Direct links to supplier marketplaces.
 
-Profit Calculator
+3. Profit Calculator
 
 - Calculate net profit per sale.
 - Calculate profit margins.
 - Estimate monthly profit.
 
-AI Marketing Tools
+4. AI Marketing Tools
 
 - AI ad copy generation.
 - Marketing angle generation.
@@ -33,26 +33,27 @@ AI Marketing Tools
 - SEO-friendly product descriptions.
 - UGC video script generation.
 
-AI Image Analyzer
+5. AI Image Analyzer
 
 - Upload product images.
 - AI-assisted product identification and analysis.
 
-Export Tools
+6. Export Tools
 
 - Download generated content as TXT.
 - Export Shopify-compatible product CSV files.
 
 🛠️ Technology Stack
 
-- HTML
-- CSS
-- JavaScript
-- Node.js
-- Vercel Serverless Functions
-- Groq API
-- Supabase REST API
-- NOWPayments API
+Technology| Purpose
+HTML| Application structure
+CSS| Styling and layout
+JavaScript| Frontend functionality
+Node.js| Backend runtime
+Vercel| Serverless API hosting
+Groq API| AI functionality
+Supabase| Database services
+NOWPayments| Payment processing
 
 📁 Project Structure
 
@@ -73,9 +74,9 @@ PilotDrop/
 ├── sitemap.xml
 └── README.md
 
-⚙️ Environment Configuration
+⚙️ Environment Variables
 
-PilotDrop requires the following server-side environment variables:
+The backend requires the following server-side environment variables:
 
 Variable| Purpose
 "GROQ_API_KEY"| Groq AI API access
@@ -86,20 +87,23 @@ Variable| Purpose
 "NOWPAYMENTS_IPN_SECRET"| Verifies payment webhook signatures
 "ADMIN_SECRET"| Protects the manual code-generation endpoint
 
-Security: Never expose server-side environment variables or API secrets in frontend JavaScript or public repositories.
+Security notice: Never expose server-side environment variables or API secrets in frontend JavaScript or public repositories.
 
 🗄️ Database
 
 PilotDrop uses Supabase to store redeemable access codes.
 
-The "codes" table is expected to contain:
+The "codes" table is expected to contain the following fields:
 
-- "code"
-- "plan"
-- "days"
-- "payment_ref"
-- "redeemed_at"
-- "redeemed_expires_at"
+Column| Purpose
+"code"| Redeemable access code
+"plan"| Associated plan
+"days"| Access duration
+"payment_ref"| Payment reference
+"redeemed_at"| Redemption timestamp
+"redeemed_expires_at"| Access expiration timestamp
+
+Refer to the backend implementation for the exact database schema and data types.
 
 🔌 API Endpoints
 
@@ -122,7 +126,7 @@ PilotDrop is structured for deployment on Vercel.
 5. Configure your NOWPayments webhook settings.
 6. Deploy the application.
 
-The payment integration currently references the original PilotDrop Vercel domain. Update the callback and redirect URLs in "api/create-payment.js" if deploying under another domain.
+Important: The payment integration currently references the original PilotDrop Vercel domain. Update the callback and redirect URLs in "api/create-payment.js" if deploying under another domain.
 
 ⚠️ Important Notes
 
@@ -138,7 +142,7 @@ PilotDrop is an independently developed SaaS MVP.
 
 The project includes its frontend, serverless API routes, AI integration, database integration, payment functionality, and export features.
 
-Further improvements are planned for security, documentation, reliability, and automated testing.
+Further improvements are planned for security, reliability, documentation, and automated testing.
 
 📄 License
 
@@ -147,4 +151,5 @@ No open-source licence has been specified yet. All rights remain with the respec
 ---
 
 PilotDrop
+
 Research. Launch. Scale.
